@@ -1,0 +1,127 @@
+<%
+const layout = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CorpPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/css/portal.css" rel="stylesheet">
+</head>`;
+%>
+<%- include('_header', { title: 'Dashboard' }) %>
+
+<div class="page-header d-flex align-items-center justify-content-between">
+  <div>
+    <h1><i class="bi bi-speedometer2 me-2" style="color:var(--corp-accent)"></i>Dashboard</h1>
+    <div class="breadcrumb">Portal / Dashboard</div>
+  </div>
+  <span class="text-muted small" style="font-family:'IBM Plex Mono',monospace"><i class="bi bi-clock me-1"></i><%= new Date().toLocaleString() %></span>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="bi bi-people"></i></div>
+      <div>
+        <div class="stat-value"><%= stats.employees %></div>
+        <div class="stat-label">Employees</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-icon yellow"><i class="bi bi-ticket-perforated"></i></div>
+      <div>
+        <div class="stat-value"><%= stats.openTickets %></div>
+        <div class="stat-label">Open Tickets</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="bi bi-chat-left-text"></i></div>
+      <div>
+        <div class="stat-value"><%= stats.messages %></div>
+        <div class="stat-label">Unread Messages</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-icon red"><i class="bi bi-bar-chart"></i></div>
+      <div>
+        <div class="stat-value"><%= stats.reports %></div>
+        <div class="stat-label">Reports</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <!-- Recent Tickets -->
+  <div class="col-lg-7">
+    <div class="portal-card h-100">
+      <div class="portal-card-header">
+        <span><i class="bi bi-ticket-perforated me-1"></i> Recent Tickets</span>
+        <a href="/tickets" class="small" style="color:var(--corp-accent);text-decoration:none;font-size:0.7rem">View All →</a>
+      </div>
+      <table class="portal-table">
+        <thead>
+          <tr><th>#</th><th>Subject</th><th>Priority</th><th>Status</th><th>Submitted By</th></tr>
+        </thead>
+        <tbody>
+          <% recentTickets.forEach(t => { %>
+          <tr>
+            <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)">#<%= t.id %></td>
+            <td><a href="/tickets/view/<%= t.id %>" style="color:var(--corp-text);text-decoration:none;font-size:0.82rem"><%= t.subject %></a></td>
+            <td><span class="badge-status badge-<%= t.priority === 'urgent' ? 'urgent' : t.priority === 'high' ? 'pending' : 'employee' %>"><%= t.priority %></span></td>
+            <td><span class="badge-status badge-<%= t.status %>"><%= t.status %></span></td>
+            <td style="font-size:0.78rem;color:var(--corp-muted)"><%= t.submitter_name %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent Messages + Quick Links -->
+  <div class="col-lg-5">
+    <div class="portal-card mb-3">
+      <div class="portal-card-header">
+        <span><i class="bi bi-chat-left-text me-1"></i> Messages</span>
+        <a href="/messages" class="small" style="color:var(--corp-accent);text-decoration:none;font-size:0.7rem">View All →</a>
+      </div>
+      <% if (recentMessages.length === 0) { %>
+        <p class="text-muted small mb-0">No messages</p>
+      <% } else { %>
+      <% recentMessages.forEach(m => { %>
+        <div class="d-flex gap-2 align-items-start mb-2 pb-2" style="border-bottom:1px solid var(--corp-border)">
+          <div class="emp-avatar" style="width:30px;height:30px;font-size:0.8rem;flex-shrink:0"><%= m.from_name[0] %></div>
+          <div style="min-width:0">
+            <div style="font-size:0.78rem;color:var(--corp-white)"><%= m.from_name %></div>
+            <div style="font-size:0.72rem;color:var(--corp-muted)" class="text-truncate"><%= m.subject %></div>
+          </div>
+        </div>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-grid me-1"></i> Quick Access</div>
+      <div class="row g-2">
+        <div class="col-6"><a href="/tickets/new" class="btn-portal btn-portal-sm d-block text-center text-decoration-none"><i class="bi bi-plus-circle me-1"></i>New Ticket</a></div>
+        <div class="col-6"><a href="/messages/compose" class="btn-portal btn-portal-sm d-block text-center text-decoration-none" style="background:transparent;border:1px solid var(--corp-border);color:var(--corp-text)"><i class="bi bi-send me-1"></i>Send Message</a></div>
+        <div class="col-6"><a href="/files" class="btn-portal btn-portal-sm d-block text-center text-decoration-none" style="background:transparent;border:1px solid var(--corp-border);color:var(--corp-text)"><i class="bi bi-folder2-open me-1"></i>Files</a></div>
+        <div class="col-6"><a href="/hr/profile" class="btn-portal btn-portal-sm d-block text-center text-decoration-none" style="background:transparent;border:1px solid var(--corp-border);color:var(--corp-text)"><i class="bi bi-person me-1"></i>My Profile</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>

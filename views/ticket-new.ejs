@@ -1,0 +1,58 @@
+<%- include('_header', { title: 'New Ticket', user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-plus-circle me-2" style="color:var(--corp-accent)"></i>Submit Support Ticket</h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / <a href="/tickets">Tickets</a> / New</div>
+</div>
+
+<div class="vuln-hint">// VULN: Blind XSS — ticket body stored raw, rendered unescaped in /admin panel when admin views tickets</div>
+
+<% if (success) { %>
+<div class="alert-portal success p-3 mb-3"><i class="bi bi-check-circle me-1"></i> <%- success %></div>
+<% } %>
+<% if (error) { %>
+<div class="alert-portal danger p-3 mb-3"><i class="bi bi-exclamation-triangle me-1"></i> <%- error %></div>
+<% } %>
+
+<div class="row">
+  <div class="col-lg-7">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-pencil me-1"></i> Ticket Details</div>
+      <form method="POST" action="/tickets/new" class="portal-form">
+        <div class="mb-3">
+          <label class="form-label">Subject</label>
+          <input type="text" name="subject" class="form-control" placeholder="Brief description of issue" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Priority</label>
+          <select name="priority" class="form-select">
+            <option value="low">Low</option>
+            <option value="normal" selected>Normal</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea name="body" class="form-control" rows="6" placeholder="Describe your issue in detail..." required></textarea>
+          <div class="form-text" style="color:var(--corp-muted);font-size:0.7rem">HTML formatting supported for rich descriptions</div>
+        </div>
+        <button type="submit" class="btn-portal"><i class="bi bi-send me-1"></i>Submit Ticket</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-info-circle me-1"></i> Submission Info</div>
+      <p class="small text-muted">Tickets are reviewed by IT staff. An admin will view your submission in the admin panel.</p>
+      <p class="small text-muted">For urgent issues, call the helpdesk: <strong style="color:var(--corp-accent)">555-HELP</strong></p>
+      <hr style="border-color:var(--corp-border)">
+      <div class="small text-muted">
+        <div class="mb-1"><strong style="color:var(--corp-white)">Submitting as:</strong> <%= user.name %></div>
+        <div><strong style="color:var(--corp-white)">Department:</strong> <%= user.department || 'N/A' %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>

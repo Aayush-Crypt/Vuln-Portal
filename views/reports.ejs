@@ -1,0 +1,33 @@
+<%- include('_header', { title: 'Reports', user: user }) %>
+
+<div class="page-header d-flex align-items-center justify-content-between">
+  <div>
+    <h1><i class="bi bi-bar-chart me-2" style="color:var(--corp-accent)"></i>Reports</h1>
+    <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / Reports</div>
+  </div>
+  <a href="/reports/new" class="btn-portal btn-portal-sm"><i class="bi bi-plus-circle me-1"></i>New Report</a>
+</div>
+
+<div class="vuln-hint">// VULN: Access control bypassed by cookie manipulation. Set cookie role=admin to see admin-only reports. IDOR on /reports/view/:id</div>
+
+<div class="portal-card">
+  <div class="portal-card-header"><i class="bi bi-bar-chart me-1"></i> Available Reports</div>
+  <table class="portal-table">
+    <thead><tr><th>#</th><th>Title</th><th>Author</th><th>Access Level</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+      <% if (reports.length === 0) { %><tr><td colspan="6" class="text-center text-muted py-4">No reports</td></tr><% } %>
+      <% reports.forEach(r => { %>
+      <tr>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)"><%= r.id %></td>
+        <td style="font-size:0.85rem"><%= r.title %></td>
+        <td style="font-size:0.78rem;color:var(--corp-muted)"><%= r.author %></td>
+        <td><span class="badge-status badge-<%= r.access_level === 'admin' ? 'urgent' : r.access_level === 'hr' ? 'pending' : 'employee' %>"><%= r.access_level %></span></td>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)"><%= r.created_at ? r.created_at.split(' ')[0] : '' %></td>
+        <td><a href="/reports/view/<%= r.id %>" class="btn-portal btn-portal-sm">View</a></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('_footer') %>

@@ -1,0 +1,66 @@
+<%- include('_header', { title: 'Files', user: user }) %>
+
+<div class="page-header d-flex align-items-center justify-content-between">
+  <div>
+    <h1><i class="bi bi-folder2-open me-2" style="color:var(--corp-accent)"></i>File Manager</h1>
+    <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / Files</div>
+  </div>
+  <a href="/files/documents" class="btn-portal btn-portal-sm" style="background:transparent;border:1px solid var(--corp-border);color:var(--corp-text)"><i class="bi bi-file-earmark me-1"></i>Documents</a>
+</div>
+
+<div class="vuln-hint">// VULN: Upload accepts any file type (only extension checked, bypassable). Download has path traversal via ?file= param.</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-upload me-1"></i> Upload File</div>
+      <form method="POST" action="/files/upload" enctype="multipart/form-data" class="portal-form">
+        <div class="mb-3">
+          <label class="form-label">Select File</label>
+          <input type="file" name="file" class="form-control" accept="*">
+          <div class="form-text" style="color:var(--corp-muted);font-size:0.7rem">Allowed: pdf, doc, txt, png, jpg, zip, csv</div>
+        </div>
+        <button type="submit" class="btn-portal w-100"><i class="bi bi-upload me-1"></i>Upload</button>
+      </form>
+    </div>
+
+    <div class="portal-card mt-3">
+      <div class="portal-card-header"><i class="bi bi-download me-1"></i> Direct Download</div>
+      <form method="GET" action="/files/download" class="portal-form">
+        <div class="mb-3">
+          <label class="form-label">Filename</label>
+          <input type="text" name="file" class="form-control" placeholder="employee_handbook.pdf">
+          <div class="form-text" style="color:var(--corp-muted);font-size:0.7rem">Downloads from /documents/ directory</div>
+        </div>
+        <button type="submit" class="btn-portal w-100"><i class="bi bi-download me-1"></i>Download</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-files me-1"></i> Uploaded Files <span style="color:var(--corp-muted)">(<%= files.length %>)</span></div>
+      <table class="portal-table">
+        <thead><tr><th>#</th><th>Filename</th><th>Type</th><th>Size</th><th>Uploaded By</th><th>Date</th><th></th></tr></thead>
+        <tbody>
+          <% if (files.length === 0) { %>
+          <tr><td colspan="7" class="text-center text-muted py-4">No files uploaded yet</td></tr>
+          <% } %>
+          <% files.forEach(f => { %>
+          <tr>
+            <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)"><%= f.id %></td>
+            <td style="font-size:0.82rem"><i class="bi bi-file-earmark me-1" style="color:var(--corp-muted)"></i><%= f.original_name %></td>
+            <td style="font-size:0.72rem;font-family:'IBM Plex Mono',monospace;color:var(--corp-muted)"><%= f.mime_type || 'unknown' %></td>
+            <td style="font-size:0.72rem;color:var(--corp-muted)"><%= f.size ? (f.size/1024).toFixed(1) + ' KB' : '—' %></td>
+            <td style="font-size:0.78rem;color:var(--corp-muted)"><%= f.uploader_name %></td>
+            <td style="font-size:0.72rem;color:var(--corp-muted);font-family:'IBM Plex Mono',monospace"><%= f.uploaded_at ? f.uploaded_at.split(' ')[0] : '' %></td>
+            <td><a href="/uploads/<%= f.filename %>" class="btn-portal btn-portal-sm" target="_blank">View</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>

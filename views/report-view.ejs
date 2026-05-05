@@ -1,0 +1,31 @@
+<%- include('_header', { title: report.title, user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-file-text me-2" style="color:var(--corp-accent)"></i><%= report.title %></h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / <a href="/reports">Reports</a> / View</div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="portal-card">
+      <div class="portal-card-header">
+        <span><%= report.title %></span>
+        <span class="badge-status badge-<%= report.access_level === 'admin' ? 'urgent' : report.access_level === 'hr' ? 'pending' : 'employee' %>"><%= report.access_level %></span>
+      </div>
+      <div style="color:var(--corp-text);line-height:1.8"><%- report.content %></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-info-circle me-1"></i> Metadata</div>
+      <table style="width:100%;font-size:0.82rem">
+        <tr><td style="color:var(--corp-muted);padding:0.3rem 0">Author</td><td><%= report.author %></td></tr>
+        <tr><td style="color:var(--corp-muted);padding:0.3rem 0">Created</td><td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem"><%= report.created_at %></td></tr>
+        <tr><td style="color:var(--corp-muted);padding:0.3rem 0">Access</td><td><span class="badge-status badge-<%= report.access_level === 'admin' ? 'urgent' : 'employee' %>"><%= report.access_level %></span></td></tr>
+        <tr><td style="color:var(--corp-muted);padding:0.3rem 0">Report ID</td><td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem">#<%= report.id %></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>

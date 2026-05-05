@@ -1,0 +1,12 @@
+<%- include('_header', { title: 'Error', user: user }) %>
+
+<div class="d-flex align-items-center justify-content-center" style="min-height:50vh">
+  <div class="text-center">
+    <div style="font-size:4rem;color:var(--corp-red);margin-bottom:1rem"><i class="bi bi-exclamation-triangle"></i></div>
+    <h2 style="color:var(--corp-white);font-size:1.2rem;margin-bottom:0.5rem">Error</h2>
+    <p class="text-muted"><%= message || 'An unexpected error occurred.' %></p>
+    <a href="/hr/dashboard" class="btn-portal btn-portal-sm mt-2 text-decoration-none">← Return to Dashboard</a>
+  </div>
+</div>
+
+<%- include('_footer') %>

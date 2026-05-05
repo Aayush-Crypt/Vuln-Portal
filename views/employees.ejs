@@ -1,0 +1,31 @@
+<%- include('_header', { title: 'Employees', user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-people me-2" style="color:var(--corp-accent)"></i>Employees</h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / Employees</div>
+</div>
+
+<div class="vuln-hint">// VULN: IDOR — click any employee to view full record. Change URL /hr/employee/1 to /hr/employee/2 etc. to access others.</div>
+
+<div class="portal-card">
+  <div class="portal-card-header"><i class="bi bi-people me-1"></i> All Employees</div>
+  <table class="portal-table">
+    <thead><tr><th>ID</th><th>Name</th><th>Username</th><th>Department</th><th>Email</th><th>Role</th><th>Hire Date</th><th></th></tr></thead>
+    <tbody>
+      <% employees.forEach(e => { %>
+      <tr>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)"><%= e.id %></td>
+        <td style="font-size:0.85rem"><%= e.name %></td>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)"><%= e.username %></td>
+        <td style="font-size:0.78rem"><%= e.department %></td>
+        <td style="font-size:0.75rem;color:var(--corp-muted)"><%= e.email %></td>
+        <td><span class="badge-status badge-<%= e.role %>"><%= e.role %></span></td>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)"><%= e.hire_date %></td>
+        <td><a href="/hr/employee/<%= e.id %>" class="btn-portal btn-portal-sm">View</a></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('_footer') %>

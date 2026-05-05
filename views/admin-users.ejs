@@ -1,0 +1,37 @@
+<%- include('_header', { title: 'Manage Users', user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-people me-2" style="color:var(--corp-red)"></i>User Management</h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / <a href="/admin">Admin</a> / Users</div>
+</div>
+
+<div class="portal-card">
+  <div class="portal-card-header"><i class="bi bi-people me-1"></i> All Users</div>
+  <table class="portal-table">
+    <thead><tr><th>ID</th><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Department</th><th>Salary</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% users.forEach(u => { %>
+      <tr>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)"><%= u.id %></td>
+        <td style="font-size:0.82rem"><%= u.name %></td>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem"><%= u.username %></td>
+        <td style="font-size:0.75rem;color:var(--corp-muted)"><%= u.email %></td>
+        <td><span class="badge-status badge-<%= u.role %>"><%= u.role %></span></td>
+        <td style="font-size:0.78rem;color:var(--corp-muted)"><%= u.department %></td>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-green)">$<%= u.salary ? u.salary.toLocaleString() : 0 %></td>
+        <td><span class="badge-status badge-<%= u.active ? 'open' : 'closed' %>"><%= u.active ? 'active' : 'inactive' %></span></td>
+        <td class="d-flex gap-1">
+          <form method="POST" action="/admin/users/toggle/<%= u.id %>">
+            <button type="submit" class="btn-portal btn-portal-sm" style="background:transparent;border:1px solid var(--corp-border);color:var(--corp-muted)"><%= u.active ? 'Disable' : 'Enable' %></button>
+          </form>
+          <form method="POST" action="/admin/users/delete/<%= u.id %>" onsubmit="return confirm('Delete user?')">
+            <button type="submit" class="btn-danger-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('_footer') %>

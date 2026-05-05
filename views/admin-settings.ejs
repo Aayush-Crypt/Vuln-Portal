@@ -1,0 +1,53 @@
+<%- include('_header', { title: 'Admin Settings', user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-gear me-2" style="color:var(--corp-red)"></i>System Settings</h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / <a href="/admin">Admin</a> / Settings</div>
+</div>
+
+<% if (saved) { %>
+<div class="alert-portal success p-3 mb-3"><i class="bi bi-check-circle me-1"></i> Settings saved successfully</div>
+<% } %>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-shield me-1"></i> Security Settings</div>
+      <form method="POST" action="/admin/settings" class="portal-form">
+        <div class="mb-3">
+          <label class="form-label">Session Secret</label>
+          <input type="text" class="form-control" value="portal123" name="session_secret">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">JWT Secret</label>
+          <input type="text" class="form-control" value="jwt-secret-key-do-not-share" name="jwt_secret">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Max Login Attempts</label>
+          <input type="number" class="form-control" value="0" name="max_attempts">
+          <div class="form-text" style="color:var(--corp-muted);font-size:0.7rem">0 = unlimited (no lockout)</div>
+        </div>
+        <button type="submit" class="btn-portal">Save Settings</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-database me-1"></i> Database Config</div>
+      <table style="width:100%;font-size:0.82rem">
+        <tr><td style="color:var(--corp-muted);padding:0.3rem 0;width:40%">Type</td><td>SQLite3</td></tr>
+        <tr><td style="color:var(--corp-muted);padding:0.3rem 0">Path</td><td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem">./data/portal.db</td></tr>
+        <tr><td style="color:var(--corp-muted);padding:0.3rem 0">Size</td><td>Dynamic</td></tr>
+        <tr><td style="color:var(--corp-muted);padding:0.3rem 0">Backups</td><td><a href="/backup/db" style="color:var(--corp-accent)">/backup/db</a></td></tr>
+      </table>
+    </div>
+
+    <div class="portal-card mt-3">
+      <div class="portal-card-header"><i class="bi bi-info-circle me-1"></i> API Info</div>
+      <p class="small text-muted mb-2">REST API available at <code style="color:var(--corp-accent)">/api/*</code></p>
+      <p class="small text-muted mb-0">Token auth via <code style="color:var(--corp-accent)">Authorization: Bearer &lt;token&gt;</code></p>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>

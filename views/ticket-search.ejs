@@ -1,0 +1,45 @@
+<%- include('_header', { title: 'Search Tickets', user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-search me-2" style="color:var(--corp-accent)"></i>Search Tickets</h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / <a href="/tickets">Tickets</a> / Search</div>
+</div>
+
+<div class="vuln-hint">// VULN: Reflected XSS — search query parameter ?q= is rendered unescaped in the page (XSS polyglot execution point)</div>
+
+<div class="portal-card mb-3">
+  <form action="/tickets/search" method="GET" class="portal-form d-flex gap-2">
+    <input type="text" name="q" class="form-control" placeholder="Search tickets..." value="<%- q %>">
+    <button type="submit" class="btn-portal px-4">Search</button>
+  </form>
+</div>
+
+<% if (q) { %>
+<!-- VULN: q rendered unescaped below -->
+<p class="text-muted small mb-3">Showing results for: <strong style="color:var(--corp-white)"><%- q %></strong> — <%= results.length %> result(s)</p>
+<% } %>
+
+<div class="portal-card">
+  <div class="portal-card-header"><i class="bi bi-list-ul me-1"></i> Results</div>
+  <% if (results.length === 0) { %>
+    <p class="text-muted text-center py-3">No tickets match your search</p>
+  <% } else { %>
+  <table class="portal-table">
+    <thead><tr><th>#</th><th>Subject</th><th>Status</th><th>Priority</th><th>Submitted By</th><th></th></tr></thead>
+    <tbody>
+      <% results.forEach(t => { %>
+      <tr>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)">#<%= t.id %></td>
+        <td style="font-size:0.85rem"><%- t.subject %></td>
+        <td><span class="badge-status badge-<%= t.status %>"><%= t.status %></span></td>
+        <td><span class="badge-status badge-employee"><%= t.priority %></span></td>
+        <td style="font-size:0.78rem;color:var(--corp-muted)"><%= t.submitter_name %></td>
+        <td><a href="/tickets/view/<%= t.id %>" class="btn-portal btn-portal-sm">View</a></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <% } %>
+</div>
+
+<%- include('_footer') %>

@@ -1,0 +1,58 @@
+<%- include('_header', { title: 'Messages', user: user }) %>
+
+<div class="page-header d-flex align-items-center justify-content-between">
+  <div>
+    <h1><i class="bi bi-chat-left-text me-2" style="color:var(--corp-accent)"></i>Messages</h1>
+    <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / Messages</div>
+  </div>
+  <a href="/messages/compose" class="btn-portal btn-portal-sm"><i class="bi bi-pencil me-1"></i>Compose</a>
+</div>
+
+<ul class="nav nav-tabs mb-3" style="border-color:var(--corp-border)">
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inbox" style="color:var(--corp-muted)">Inbox <span class="badge-status badge-employee ms-1"><%= inbox.length %></span></button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sent" style="color:var(--corp-muted)">Sent</button></li>
+</ul>
+
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="inbox">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-inbox me-1"></i> Inbox</div>
+      <table class="portal-table">
+        <thead><tr><th>From</th><th>Subject</th><th>Preview</th><th>Date</th><th></th></tr></thead>
+        <tbody>
+          <% if (inbox.length === 0) { %><tr><td colspan="5" class="text-center text-muted py-4">No messages</td></tr><% } %>
+          <% inbox.forEach(m => { %>
+          <tr>
+            <td style="font-size:0.82rem"><%= m.from_name %></td>
+            <td style="font-size:0.82rem"><%= m.subject %></td>
+            <td style="font-size:0.75rem;color:var(--corp-muted);max-width:200px" class="text-truncate"><%= m.body.substring(0,60) %>...</td>
+            <td style="font-size:0.72rem;font-family:'IBM Plex Mono',monospace;color:var(--corp-muted)"><%= m.sent_at ? m.sent_at.split(' ')[0] : '' %></td>
+            <td><a href="/messages/view/<%= m.id %>" class="btn-portal btn-portal-sm">View</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="sent">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-send me-1"></i> Sent</div>
+      <table class="portal-table">
+        <thead><tr><th>To</th><th>Subject</th><th>Date</th><th></th></tr></thead>
+        <tbody>
+          <% if (sent.length === 0) { %><tr><td colspan="4" class="text-center text-muted py-4">No sent messages</td></tr><% } %>
+          <% sent.forEach(m => { %>
+          <tr>
+            <td style="font-size:0.82rem"><%= m.to_name %></td>
+            <td style="font-size:0.82rem"><%= m.subject %></td>
+            <td style="font-size:0.72rem;font-family:'IBM Plex Mono',monospace;color:var(--corp-muted)"><%= m.sent_at ? m.sent_at.split(' ')[0] : '' %></td>
+            <td><a href="/messages/view/<%= m.id %>" class="btn-portal btn-portal-sm">View</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>

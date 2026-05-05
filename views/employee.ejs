@@ -1,0 +1,65 @@
+<%- include('_header', { title: emp.name, user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-person me-2" style="color:var(--corp-accent)"></i>Employee Record</h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / <a href="/hr/employees">Employees</a> / <%= emp.name %></div>
+</div>
+
+<div class="vuln-hint">// VULN: IDOR — change ID in /hr/employee/:id to view any employee's full record (incl. salary, address, password)</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="portal-card">
+      <div class="emp-header d-flex gap-3 align-items-center">
+        <div class="emp-avatar"><%= emp.name ? emp.name[0].toUpperCase() : '?' %></div>
+        <div>
+          <div style="font-size:1rem;font-weight:500;color:var(--corp-white)"><%= emp.name %></div>
+          <div class="emp-meta">@<%= emp.username %></div>
+          <span class="badge-status badge-<%= emp.role %> mt-1 d-inline-block"><%= emp.role %></span>
+        </div>
+      </div>
+      <table style="width:100%;font-size:0.82rem">
+        <tr><td style="color:var(--corp-muted);padding:0.35rem 0">Department</td><td><%= emp.department %></td></tr>
+        <tr><td style="color:var(--corp-muted);padding:0.35rem 0">Email</td><td><%= emp.email %></td></tr>
+        <tr><td style="color:var(--corp-muted);padding:0.35rem 0">Phone</td><td><%= emp.phone || '—' %></td></tr>
+        <tr><td style="color:var(--corp-muted);padding:0.35rem 0">Hire Date</td><td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem"><%= emp.hire_date %></td></tr>
+        <tr><td style="color:var(--corp-muted);padding:0.35rem 0">Status</td><td><span class="badge-status badge-<%= emp.active ? 'open' : 'closed' %>"><%= emp.active ? 'Active' : 'Inactive' %></span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="portal-card mb-3">
+      <div class="portal-card-header"><i class="bi bi-shield-lock me-1"></i> Sensitive Information</div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div style="font-size:0.7rem;color:var(--corp-muted);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.5px">Annual Salary</div>
+          <div style="font-size:1.3rem;color:var(--corp-green);font-family:'IBM Plex Mono',monospace;font-weight:500">$<%= emp.salary ? emp.salary.toLocaleString() : '0' %></div>
+        </div>
+        <div class="col-md-6">
+          <div style="font-size:0.7rem;color:var(--corp-muted);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.5px">Home Address</div>
+          <div style="font-size:0.85rem;color:var(--corp-text)"><%= emp.address || 'Not on file' %></div>
+        </div>
+        <div class="col-md-6">
+          <div style="font-size:0.7rem;color:var(--corp-muted);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.5px">Password Hash</div>
+          <div style="font-size:0.82rem;font-family:'IBM Plex Mono',monospace;color:var(--corp-red)"><%= emp.password %></div>
+        </div>
+        <div class="col-md-6">
+          <div style="font-size:0.7rem;color:var(--corp-muted);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.5px">Employee ID</div>
+          <div style="font-size:0.82rem;font-family:'IBM Plex Mono',monospace;color:var(--corp-text)">#<%= emp.id %></div>
+        </div>
+      </div>
+    </div>
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-arrow-left-right me-1"></i> Quick Actions</div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="/messages/compose" class="btn-portal btn-portal-sm"><i class="bi bi-send me-1"></i>Send Message</a>
+        <a href="/tickets" class="btn-portal btn-portal-sm" style="background:transparent;border:1px solid var(--corp-border);color:var(--corp-text)"><i class="bi bi-ticket-perforated me-1"></i>View Tickets</a>
+        <% if (user.role === 'admin') { %>
+        <a href="/admin/users" class="btn-portal btn-portal-sm" style="background:transparent;border:1px solid var(--corp-border);color:var(--corp-red)"><i class="bi bi-gear me-1"></i>Manage</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>

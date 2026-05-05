@@ -1,0 +1,27 @@
+<%- include('_header', { title: 'Message', user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-envelope me-2" style="color:var(--corp-accent)"></i>Message</h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / <a href="/messages">Messages</a> / View</div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="portal-card">
+      <div class="portal-card-header">
+        <span><%= msg.subject %></span>
+      </div>
+      <div class="mb-3 d-flex gap-2 align-items-center pb-3" style="border-bottom:1px solid var(--corp-border)">
+        <div class="emp-avatar" style="width:36px;height:36px;font-size:0.9rem;flex-shrink:0"><%= msg.from_name[0] %></div>
+        <div>
+          <div style="font-size:0.85rem;color:var(--corp-white)"><strong><%= msg.from_name %></strong> → <%= msg.to_name %></div>
+          <div style="font-size:0.72rem;color:var(--corp-muted);font-family:'IBM Plex Mono',monospace"><%= msg.sent_at %></div>
+        </div>
+      </div>
+      <!-- VULN: body rendered unescaped = stored XSS -->
+      <div style="color:var(--corp-text);line-height:1.8"><%- msg.body %></div>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>

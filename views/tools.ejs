@@ -1,0 +1,83 @@
+<%- include('_header', { title: 'Tools', user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-tools me-2" style="color:var(--corp-accent)"></i>Internal Tools</h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / Tools</div>
+</div>
+
+<div class="vuln-hint">// VULN: SSRF — URL fetch tool makes server-side requests to any user-supplied URL (including internal/cloud metadata)</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-link-45deg me-1"></i> URL Preview / Fetcher</div>
+      <p class="text-muted small mb-3">Fetch and preview any internal or external URL for link validation.</p>
+      <form method="POST" action="/tools/fetch" class="portal-form">
+        <div class="mb-3">
+          <label class="form-label">URL to Fetch</label>
+          <input type="text" name="url" class="form-control" placeholder="http://intranet.corp.internal/resource" value="<%= url || '' %>">
+          <div class="form-text" style="color:var(--corp-muted);font-size:0.7rem">Supports HTTP/HTTPS. Internal URLs allowed.</div>
+        </div>
+        <button type="submit" class="btn-portal">Fetch URL</button>
+      </form>
+    </div>
+
+    <div class="portal-card mt-3">
+      <div class="portal-card-header"><i class="bi bi-broadcast me-1"></i> Webhook Tester</div>
+      <p class="text-muted small mb-3">Send test webhook payloads to endpoints.</p>
+      <form id="webhookForm" class="portal-form">
+        <div class="mb-2">
+          <label class="form-label">Webhook URL</label>
+          <input type="text" id="wh-url" class="form-control" placeholder="https://hooks.example.com/...">
+        </div>
+        <div class="mb-2">
+          <label class="form-label">JSON Payload</label>
+          <textarea id="wh-payload" class="form-control" rows="3">{"event":"test","user":"<%= user.username %>"}</textarea>
+        </div>
+        <button type="button" class="btn-portal" onclick="sendWebhook()">Send Webhook</button>
+        <div id="wh-result" class="mt-2 small" style="color:var(--corp-muted)"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="portal-card h-100">
+      <div class="portal-card-header">
+        <span><i class="bi bi-eye me-1"></i> Response Preview</span>
+        <% if (url) { %><span style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--corp-muted)" class="text-truncate d-inline-block" style="max-width:250px"><%= url %></span><% } %>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert-portal danger p-2 mb-3"><i class="bi bi-exclamation-triangle me-1"></i> <%= error %></div>
+      <% } %>
+
+      <% if (preview) { %>
+        <pre class="terminal-output" style="color:var(--corp-text)"><%= preview %></pre>
+      <% } else if (!error) { %>
+        <div class="terminal-output" style="color:var(--corp-muted)">// Response will appear here
+//
+// Test with internal URLs:
+//   http://127.0.0.1:7000/api/employees
+//   http://127.0.0.1:7000/backup/db
+//   http://169.254.169.254/latest/meta-data/  (cloud metadata)
+//   http://0.0.0.0:22  (port probe)</div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<script>
+async function sendWebhook() {
+  const url = document.getElementById('wh-url').value;
+  const payload = document.getElementById('wh-payload').value;
+  const res = await fetch('/tools/webhook', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ webhookUrl: url, payload })
+  });
+  const data = await res.json();
+  document.getElementById('wh-result').textContent = data.success ? '✓ Webhook delivered' : '✗ ' + data.error;
+}
+</script>
+
+<%- include('_footer') %>

@@ -1,0 +1,94 @@
+<%- include('_header', { title: 'Diagnostics', user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-terminal me-2" style="color:var(--corp-accent)"></i>Network Diagnostics</h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / Diagnostics</div>
+</div>
+
+<div class="vuln-hint">// VULN: Command injection — host field passed directly to shell exec (ping/traceroute/nslookup)</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-terminal me-1"></i> Diagnostic Tools</div>
+
+      <ul class="nav nav-tabs mb-3" style="border-color:var(--corp-border)">
+        <li class="nav-item">
+          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-ping" style="color:var(--corp-muted);background:none;border:none;border-bottom:2px solid transparent" id="btn-ping">Ping</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-trace" style="color:var(--corp-muted);background:none;border:none" id="btn-trace">Traceroute</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-ns" style="color:var(--corp-muted);background:none;border:none" id="btn-ns">NSLookup</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="tab-ping">
+          <form method="POST" action="/diagnostics/ping" class="portal-form">
+            <div class="mb-3">
+              <label class="form-label">Host / IP Address</label>
+              <input type="text" name="host" class="form-control" placeholder="127.0.0.1" value="<%= typeof lastHost !== 'undefined' && lastCmd === 'ping' ? lastHost : '' %>">
+              <div class="form-text" style="color:var(--corp-muted);font-size:0.7rem">Ping a host to check connectivity</div>
+            </div>
+            <button type="submit" class="btn-portal">Run Ping</button>
+          </form>
+        </div>
+        <div class="tab-pane fade" id="tab-trace">
+          <form method="POST" action="/diagnostics/traceroute" class="portal-form">
+            <div class="mb-3">
+              <label class="form-label">Host / IP Address</label>
+              <input type="text" name="host" class="form-control" placeholder="8.8.8.8" value="<%= typeof lastHost !== 'undefined' && lastCmd === 'traceroute' ? lastHost : '' %>">
+              <div class="form-text" style="color:var(--corp-muted);font-size:0.7rem">Trace route to destination host</div>
+            </div>
+            <button type="submit" class="btn-portal">Run Traceroute</button>
+          </form>
+        </div>
+        <div class="tab-pane fade" id="tab-ns">
+          <form method="POST" action="/diagnostics/nslookup" class="portal-form">
+            <div class="mb-3">
+              <label class="form-label">Domain / Host</label>
+              <input type="text" name="host" class="form-control" placeholder="corp.internal" value="<%= typeof lastHost !== 'undefined' && lastCmd === 'nslookup' ? lastHost : '' %>">
+              <div class="form-text" style="color:var(--corp-muted);font-size:0.7rem">DNS lookup for hostname</div>
+            </div>
+            <button type="submit" class="btn-portal">Run Lookup</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="portal-card h-100">
+      <div class="portal-card-header">
+        <span><i class="bi bi-terminal-fill me-1"></i> Output</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--corp-muted)">shell@corpportal:~$</span>
+      </div>
+      <% if (typeof output !== 'undefined' && output) { %>
+        <div class="terminal-output"><%= output %></div>
+      <% } else if (typeof error !== 'undefined' && error) { %>
+        <div class="terminal-output" style="color:var(--corp-red)"><%= error %></div>
+      <% } else { %>
+        <div class="terminal-output" style="color:var(--corp-muted)">// Run a diagnostic tool to see output here
+// Examples:
+//   ping -c 3 127.0.0.1
+//   traceroute -m 5 8.8.8.8
+//   nslookup corp.internal</div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<script>
+// Activate correct tab if result returned
+<% if (typeof lastCmd !== 'undefined' && lastCmd) { %>
+document.addEventListener('DOMContentLoaded', () => {
+  const map = { ping: 'btn-ping', traceroute: 'btn-trace', nslookup: 'btn-ns' };
+  const btn = document.getElementById(map['<%= lastCmd %>']);
+  if (btn) btn.click();
+});
+<% } %>
+</script>
+
+<%- include('_footer') %>

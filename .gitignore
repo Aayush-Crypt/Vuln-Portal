@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Database (gets created fresh by seed.js / Docker)
+data/
+*.db
+*.sqlite
+
+# Uploaded files
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Documents get created by seed.js
+public/documents/*
+!public/documents/.gitkeep
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,67 @@
+<%- include('_header', { title: 'Admin Panel', user: user }) %>
+
+<div class="page-header d-flex align-items-center justify-content-between">
+  <div>
+    <h1><i class="bi bi-shield-lock me-2" style="color:var(--corp-red)"></i>Admin Panel</h1>
+    <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / Admin</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/admin/users" class="btn-portal btn-portal-sm" style="background:transparent;border:1px solid var(--corp-border);color:var(--corp-text)">Manage Users</a>
+    <a href="/admin/settings" class="btn-portal btn-portal-sm" style="background:transparent;border:1px solid var(--corp-border);color:var(--corp-text)">Settings</a>
+  </div>
+</div>
+
+<div class="vuln-hint">// VULN: Blind XSS fires here — ticket bodies rendered unescaped. Submit XSS payload in ticket body at /tickets/new to trigger here.</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="stat-card"><div class="stat-icon blue"><i class="bi bi-people"></i></div><div><div class="stat-value"><%= users.length %></div><div class="stat-label">Total Users</div></div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="stat-icon yellow"><i class="bi bi-ticket-perforated"></i></div><div><div class="stat-value"><%= tickets.length %></div><div class="stat-label">Total Tickets</div></div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="stat-icon green"><i class="bi bi-file-earmark"></i></div><div><div class="stat-value"><%= files.length %></div><div class="stat-label">Files</div></div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="stat-icon red"><i class="bi bi-shield-exclamation"></i></div><div><div class="stat-value">7</div><div class="stat-label">Active Vulns</div></div></div></div>
+</div>
+
+<div class="row g-3">
+  <!-- All Tickets - blind XSS fires here -->
+  <div class="col-lg-7">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-ticket-perforated me-1"></i> All Tickets (Blind XSS Zone)</div>
+      <table class="portal-table">
+        <thead><tr><th>#</th><th>Subject</th><th>Body Preview</th><th>Priority</th><th>Status</th></tr></thead>
+        <tbody>
+          <% tickets.forEach(t => { %>
+          <tr>
+            <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)">#<%= t.id %></td>
+            <td style="font-size:0.82rem"><%= t.subject %></td>
+            <!-- VULN: body rendered unescaped — blind XSS payload executes here -->
+            <td style="font-size:0.72rem;color:var(--corp-muted);max-width:200px"><%- t.body %></td>
+            <td><span class="badge-status badge-<%= t.priority === 'urgent' ? 'urgent' : 'employee' %>"><%= t.priority %></span></td>
+            <td><span class="badge-status badge-<%= t.status %>"><%= t.status %></span></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- User List -->
+  <div class="col-lg-5">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-people me-1"></i> Users</div>
+      <table class="portal-table">
+        <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>
+          <% users.forEach(u => { %>
+          <tr>
+            <td style="font-size:0.82rem"><%= u.name %></td>
+            <td style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--corp-muted)"><%= u.username %></td>
+            <td><span class="badge-status badge-<%= u.role %>"><%= u.role %></span></td>
+            <td><span class="badge-status badge-<%= u.active ? 'open' : 'closed' %>"><%= u.active ? 'active' : 'inactive' %></span></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>

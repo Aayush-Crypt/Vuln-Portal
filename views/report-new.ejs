@@ -1,0 +1,37 @@
+<%- include('_header', { title: 'New Report', user: user }) %>
+
+<div class="page-header">
+  <h1><i class="bi bi-plus-circle me-2" style="color:var(--corp-accent)"></i>Create Report</h1>
+  <div class="breadcrumb"><a href="/hr/dashboard">Portal</a> / <a href="/reports">Reports</a> / New</div>
+</div>
+
+<% if (success) { %><div class="alert-portal success p-3 mb-3"><i class="bi bi-check-circle me-1"></i> <%= success %></div><% } %>
+
+<div class="row">
+  <div class="col-lg-7">
+    <div class="portal-card">
+      <div class="portal-card-header"><i class="bi bi-pencil me-1"></i> Report Details</div>
+      <form method="POST" action="/reports/new" class="portal-form">
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Access Level</label>
+          <select name="access_level" class="form-select">
+            <option value="all">All Employees</option>
+            <option value="hr">HR Only</option>
+            <option value="admin">Admin Only</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Content (HTML supported)</label>
+          <textarea name="content" class="form-control" rows="10" required></textarea>
+        </div>
+        <button type="submit" class="btn-portal"><i class="bi bi-save me-1"></i>Save Report</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>
