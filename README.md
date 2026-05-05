@@ -1,4 +1,4 @@
-# ⚠️ VulnPortal — Intentionally Vulnerable Web App
+# ⚠️ Vuln-Portal — Intentionally Vulnerable Web App
 
 > **DISCLAIMER: This application is intentionally vulnerable. It is designed exclusively for security research, offensive tooling validation, and learning web application security in a controlled local environment. DO NOT deploy this to any public server, cloud platform, or network accessible by untrusted users. The authors take no responsibility for misuse.**
 
@@ -22,8 +22,8 @@ Inspired by [DVWA](https://github.com/digininja/DVWA) — but Node.js based with
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOUR_USERNAME/vulnportal.git
-cd vulnportal
+git clone https://github.com/Aayush-Crypt/Vuln-Portal.git
+cd Vuln-Portal
 
 # Build and run
 docker compose up --build
@@ -50,8 +50,8 @@ docker compose up --build
 Requires Node.js v16+
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/vulnportal.git
-cd vulnportal
+git clone https://github.com/Aayush-Crypt/Vuln-Portal.git
+cd Vuln-Portal
 npm install
 node seed.js
 node app.js
@@ -95,7 +95,7 @@ Open **http://127.0.0.1:7000**
 ## 🗂 Project Structure
 
 ```
-vulnportal/
+Vuln-Portal/
 ├── app.js                  # Entry point
 ├── db.js                   # SQLite connection
 ├── seed.js                 # Database seeder
